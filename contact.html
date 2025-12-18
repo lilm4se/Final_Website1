@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Contact - Georgia State University</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Segoe+UI:400,700|Roboto:400,700&display=swap">
+    <style>
+    :root {
+      --bg: #f7faff;
+      --fg: #222;
+      --acc: #0b5cff;
+      --box-bg: #fff;
+      --box-shadow: 0 2px 16px 0 rgba(11,92,255,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #07101a;
+      --fg: #fff;
+      --acc: #6ea8ff;
+      --box-bg: #101a28;
+      --box-shadow: 0 2px 16px 0 rgba(11,92,255,0.18);
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 2vw 0;
+      transition: background 0.3s;
+    }
+    .main-box {
+      background: var(--box-bg);
+      border-radius: 1.2rem;
+      box-shadow: var(--box-shadow);
+      padding: 1.1rem 1.2rem;
+      margin: 1.2rem 0;
+      max-width: 600px;
+      width: 95%;
+      transition: box-shadow .18s, transform .18s, background .3s;
+      position: relative;
+    }
+    .main-box:hover {
+      box-shadow: 0 6px 24px 0 rgba(11,92,255,0.18);
+      transform: scale(1.03);
+      background: linear-gradient(120deg, var(--box-bg) 80%, var(--acc) 10%);
+    }
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: .7rem;
+      color: var(--acc);
+    }
+    p, li, label, input, textarea {
+      font-size: 1.05rem;
+    }
+    nav {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    nav a {
+      font-weight: 600;
+      color: var(--acc);
+      text-decoration: none;
+      margin: 0 .3rem;
+      transition: color .18s;
+    }
+    nav a:hover {
+      color: #1746a0;
+      text-decoration: underline;
+    }
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+    .contact-info > div {
+      min-width: 220px;
+    }
+    form {
+      background: var(--box-bg);
+      padding: 1.2rem 1rem;
+      border-radius: 1.1rem;
+      box-shadow: 0 2px 16px 0 rgba(11,92,255,0.08);
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    form label {
+      font-weight: 600;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: .5rem;
+      border-radius: .5rem;
+      border: 1px solid #ccc;
+      font-size: .95rem;
+      margin-bottom: .8rem;
+      box-sizing: border-box;
+    }
+    form button {
+      background: var(--acc);
+      color: #fff;
+      padding: .5rem 1.2rem;
+      border: none;
+      border-radius: .7rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(11,92,255,0.10);
+      transition: background .18s, transform .13s;
+    }
+    form button:hover {
+      background: #1746a0;
+      transform: scale(1.07);
+    }
+    @media (max-width: 600px) {
+      .main-box { max-width: 98%; }
+      .contact-info { flex-direction: column; gap: 1rem; }
+    }
+    </style>
+</head>
+<body data-theme="light">
+<nav>
+  <a href="/">Home</a> |
+  <a href="/about">About</a> |
+  <a href="/sports">Sports</a> |
+  <a href="/contact">Contact</a>
+</nav>
+<div class="main-box">
+  <h2>Contact Georgia State University</h2>
+  <p>We'd love to hear from you! Whether you have questions about admissions, academics, campus life, or anything else, our team is here to help. Reach out using the information or form below.</p>
+  <div class="contact-info">
+    <div>
+      <b>Email:</b> <a href="mailto:info@gsu.edu">info@gsu.edu</a><br>
+      <b>Phone:</b> <a href="tel:+14044131234">(404) 413-1234</a><br>
+      <b>Address:</b><br>
+      33 Gilmer St SE<br>
+      Atlanta, GA 30303
+    </div>
+    <div>
+      <b>Office Hours:</b><br>
+      Mon-Fri: 8:30am – 5:15pm<br>
+      <b>Social:</b><br>
+      <a href="https://twitter.com/GeorgiaStateU" target="_blank">Twitter</a> |
+      <a href="https://www.facebook.com/GeorgiaStateUniversity" target="_blank">Facebook</a> |
+      <a href="https://www.instagram.com/georgiastateuniversity/" target="_blank">Instagram</a>
+    </div>
+  </div>
+  <form>
+    <label for="name">Your Name</label><br>
+    <input id="name" name="name" type="text" required>
+    <label for="email">Your Email</label><br>
+    <input id="email" name="email" type="email" required>
+    <label for="message">Message</label><br>
+    <textarea id="message" name="message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</div>
+<script>
+(function(){
+  // Theme toggle logic (optional, if you want to match other pages)
+  const body = document.body;
+  let btn = document.getElementById('themeToggle');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.id = 'themeToggle';
+    btn.textContent = 'Switch to Dark Mode';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.style.margin = '1rem auto 1.5rem auto';
+    btn.style.display = 'block';
+    document.body.insertBefore(btn, document.body.children[1]);
+  }
+  btn.addEventListener('click', () => {
+    const isDark = body.getAttribute('data-theme') === 'dark';
+    const newTheme = isDark ? 'light' : 'dark';
+    body.setAttribute('data-theme', newTheme);
+    btn.textContent = isDark ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+    btn.setAttribute('aria-pressed', !isDark);
+    localStorage.setItem('ua_theme', newTheme);
+  });
+  const saved = localStorage.getItem('ua_theme');
+  if (saved) {
+    body.setAttribute('data-theme', saved);
+    btn.textContent = saved === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+    btn.setAttribute('aria-pressed', saved === 'dark');
+  }
+})();
+</script>
+</body>
+</html>

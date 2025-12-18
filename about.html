@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Us - Georgia State University</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Segoe+UI:400,700|Roboto:400,700&display=swap">
+<style>
+:root {
+  --bg: #f7faff;
+  --fg: #222;
+  --acc: #0b5cff;
+  --box-bg: #fff;
+  --box-shadow: 0 2px 16px 0 rgba(11,92,255,0.08);
+}
+[data-theme="dark"] {
+  --bg: #07101a;
+  --fg: #fff;
+  --acc: #6ea8ff;
+  --box-bg: #101a28;
+  --box-shadow: 0 2px 16px 0 rgba(11,92,255,0.18);
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2vw 0;
+  transition: background 0.3s;
+}
+.main-box {
+  background: var(--box-bg);
+  border-radius: 1.2rem;
+  box-shadow: var(--box-shadow);
+  padding: 1.1rem 1.2rem;
+  margin: 1.2rem 0;
+  max-width: 370px;
+  width: 95%;
+  transition: box-shadow .18s, transform .18s, background .3s;
+  position: relative;
+}
+.main-box:hover {
+  box-shadow: 0 6px 24px 0 rgba(11,92,255,0.18);
+  transform: scale(1.03);
+  background: linear-gradient(120deg, var(--box-bg) 80%, var(--acc) 10%);
+}
+h1 {
+  margin: .2rem 0 .3rem 0;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+h2 {
+  font-size: .98rem;
+  margin: .18rem 0 .5rem 0;
+  font-weight: 600;
+}
+p, li {
+  font-size: .82rem;
+  color: var(--fg);
+  margin: .12rem 0 .3rem 0;
+}
+[data-theme="dark"] p, [data-theme="dark"] li {
+  color: #fff;
+}
+.controls {
+  display: flex;
+  gap: .3rem;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: .2rem;
+}
+button {
+  background: var(--acc);
+  color: #fff;
+  border: 0;
+  padding: .18rem .5rem;
+  border-radius: 1.1rem;
+  cursor: pointer;
+  font-size: .82rem;
+  font-weight: 500;
+  box-shadow: 0 1px 4px rgba(11,92,255,0.10);
+  transition: transform .13s, background .18s;
+  outline: none;
+}
+button:hover, button:focus {
+  transform: scale(1.09);
+  background: #1746a0;
+}
+ul {
+  font-size: .82rem;
+  padding-left: 0;
+  margin: .2rem 0 0 0;
+}
+ul li {
+  background: rgba(11,92,255,0.07);
+  border-radius: .7rem;
+  margin: .13rem 0;
+  padding: .12rem .5rem;
+  display: inline-block;
+  min-width: 70px;
+  text-align: center;
+}
+[data-theme="dark"] ul li {
+  background: rgba(110,168,255,0.13);
+  color: #fff;
+}
+a {
+  color: var(--acc);
+  text-decoration: none;
+  transition: color .18s;
+}
+a:hover {
+  color: #1746a0;
+  text-decoration: underline;
+}
+#about {
+  cursor: pointer;
+  transition: box-shadow .18s;
+}
+#about:hover {
+  box-shadow: 0 0 0 2px var(--acc);
+}
+#aboutModal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+#aboutModal.active {
+  display: flex;
+}
+#aboutModal .modal-content {
+  background: var(--box-bg);
+  color: var(--fg);
+  border-radius: 1.2rem;
+  box-shadow: 0 2px 24px rgba(11,92,255,0.18);
+  padding: 1.2rem 1.1rem;
+  max-width: 340px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  animation: popIn .25s;
+}
+@keyframes popIn {
+  from { transform: scale(.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+#closeModal {
+  position: absolute;
+  top: .5rem;
+  right: .7rem;
+  background: var(--acc);
+  color: #fff;
+  border: 0;
+  border-radius: 50%;
+  width: 1.6rem;
+  height: 1.6rem;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1.6rem;
+  transition: background .18s, transform .13s;
+}
+#closeModal:hover {
+  background: #1746a0;
+  transform: scale(1.15);
+}
+.sport-btn {
+  display: inline-block;
+  background: var(--acc);
+  color: #fff !important;
+  border-radius: 2rem;
+  padding: .18rem .9rem;
+  margin: .13rem 0;
+  font-size: .82rem;
+  font-weight: 500;
+  box-shadow: 0 1px 4px rgba(11,92,255,0.10);
+  text-align: center;
+  text-decoration: none;
+  transition: transform .13s, background .18s, color .18s;
+}
+.sport-btn:hover, .sport-btn:focus {
+  background: #1746a0;
+  color: #fff !important;
+  transform: scale(1.09);
+  text-decoration: underline;
+}
+[data-theme="dark"] .sport-btn {
+  background: var(--acc);
+  color: #fff !important;
+}
+</style>
+</head>
+<body data-theme="light">
+<nav>
+  <a href="/">Home</a> |
+  <a href="/about">About</a> |
+  <a href="/sports">Sports</a> |
+  <a href="/contact">Contact</a>
+</nav>
+<div class="main-box">
+  <section id="about" style="text-align:center;">
+    <h2>About Us</h2>
+    <p>Georgia State University is a leading urban research institution committed to student success, innovative research, and community engagement. Our diverse academic programs and vibrant campus life prepare students to become leaders in a global society.</p>
+  </section>
+</div>
+<!-- Modal for About Us -->
+<div id="aboutModal">
+  <div class="modal-content">
+    <button id="closeModal" title="Close">&times;</button>
+    <h2>About Us</h2>
+    <p>Georgia State University is a leading urban research institution committed to student success, innovative research, and community engagement. Our diverse academic programs and vibrant campus life prepare students to become leaders in a global society.</p>
+  </div>
+</div>
+<script>
+(function(){
+  const body = document.body, btn = document.getElementById('themeToggle');
+  if(btn){
+    btn.addEventListener('click', () => {
+      const isDark = body.getAttribute('data-theme') === 'dark';
+      const newTheme = isDark ? 'light' : 'dark';
+      body.setAttribute('data-theme', newTheme);
+      btn.textContent = isDark ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+      btn.setAttribute('aria-pressed', !isDark);
+      localStorage.setItem('ua_theme', newTheme);
+    });
+    const saved = localStorage.getItem('ua_theme');
+    if (saved) {
+      body.setAttribute('data-theme', saved);
+      btn.textContent = saved === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+      btn.setAttribute('aria-pressed', saved === 'dark');
+    }
+  }
+  // Modal logic
+  const aboutSection = document.getElementById('about');
+  const aboutModal = document.getElementById('aboutModal');
+  const closeModal = document.getElementById('closeModal');
+  if (aboutSection && aboutModal && closeModal) {
+    aboutSection.addEventListener('click', () => {
+      aboutModal.classList.add('active');
+    });
+    closeModal.addEventListener('click', () => {
+      aboutModal.classList.remove('active');
+    });
+    aboutModal.addEventListener('click', (e) => {
+      if (e.target === aboutModal) aboutModal.classList.remove('active');
+    });
+  }
+})();
+</script>
+</body>
+</html>
